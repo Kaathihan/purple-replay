@@ -3,6 +3,11 @@
 [![CI](https://github.com/Kaathihan/purple-replay/actions/workflows/ci.yml/badge.svg)](https://github.com/Kaathihan/purple-replay/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/Kaathihan/purple-replay/actions/workflows/codeql.yml/badge.svg)](https://github.com/Kaathihan/purple-replay/actions/workflows/codeql.yml)
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+  <img alt="purple-replay preview" src="assets/hero-light.svg" width="100%">
+</picture>
+
 **Purple Team Detection-as-Code & Telemetry Gap Validator** — runs declarative Atomic-style attack scenarios (paired with realistic benign noise) against detection rules to measure **Precision**, **Recall**, **F1**, **False-Positive Rate**, **Mean Time To Detect (MTTD)**, and **MITRE ATT&CK Coverage**.
 
 Built with Python 3.11+ standard library only (**zero external runtime dependencies**).
@@ -109,6 +114,32 @@ Conditions in `rules.json` support dotted field paths (such as `metadata.scopes`
 - `in`, `not_in`
 - `gt`, `lt`, `gte`, `lte`
 - `exists`
+
+## Field Use Cases
+
+### 1. CI/CD Detection-as-Code Recall Gate
+- **Scenario**: A detection engineering team wants pull requests modifying SIEM/XDR rules to automatically fail if overall recall against known attack telemetry drops below 80%.
+- **Command**:
+  ```bash
+  .venv/bin/purple-replay validate --scenarios suite/scenarios.json --rules suite/rules.json --min-recall 0.8
+  ```
+- **Outcome**: Computes Precision, Recall, F1, FPR, and MTTD across malicious and benign events, returning exit code `0` when recall meets the threshold or `1` to block regressions in CI.
+
+### 2. Identifying Blind Spots & Alert Fatigue Before Production Rollout
+- **Scenario**: A SOC lead needs to prove whether a new rule for OAuth Consent Phishing (`T1528`) or AiTM Token Replay (`T1539`) catches all attack variants without triggering on legitimate Teams/VPN traffic.
+- **Command**:
+  ```bash
+  .venv/bin/purple-replay validate --scenarios suite/scenarios.json --rules suite/rules.json --md coverage.md --json coverage.json
+  ```
+- **Outcome**: Pinpoints exact missed event IDs under `Blind Spots` (false negatives) and noisy benign matches (false positives) so analysts can tune logic before deploying to production.
+
+### 3. Executive MITRE ATT&CK Coverage Heatmap Reporting
+- **Scenario**: Ahead of a quarterly purple-team readout, leadership requests a visual summary of detection coverage and Mean Time To Detect across priority cloud and CI/CD techniques.
+- **Command**:
+  ```bash
+  .venv/bin/purple-replay validate --scenarios suite/scenarios.json --rules suite/rules.json --html coverage.html
+  ```
+- **Outcome**: Generates a standalone `coverage.html` MITRE ATT&CK heatmap alongside per-technique TP/FP/FN breakdowns and MTTD metrics.
 
 ## Testing
 
