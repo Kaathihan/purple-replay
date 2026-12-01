@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Purple-Replay Coverage Report</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --panel: #1e293b;
+    --border: #334155;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --green: #16a34a;
+    --amber: #d97706;
+    --red: #dc2626;
+    --accent: #38bdf8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 2rem;
+    font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .container { max-width: 1120px; margin: 0 auto; }
+  h1, h2 { margin-top: 2rem; margin-bottom: 0.75rem; }
+  h1 { margin-top: 0; font-size: 1.75rem; }
+  .meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.5rem; }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem;
+  }
+  .card-label { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; }
+  .card-value { font-size: 1.6rem; font-weight: 700; margin-top: 0.25rem; color: var(--accent); }
+  .heatmap {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+  }
+  .heatmap-cell {
+    border-radius: 10px;
+    padding: 1rem;
+    border: 1px solid var(--border);
+  }
+  .status-covered { background: rgba(22, 163, 74, 0.2); border-color: var(--green); }
+  .status-partial { background: rgba(217, 119, 6, 0.2); border-color: var(--amber); }
+  .status-blind { background: rgba(220, 38, 38, 0.2); border-color: var(--red); }
+  .hm-tech { font-weight: 700; font-size: 1.05rem; }
+  .hm-tactic { color: var(--muted); font-size: 0.85rem; }
+  .hm-score { font-size: 1.2rem; font-weight: 700; margin: 0.4rem 0; }
+  .hm-rules { font-size: 0.8rem; color: var(--muted); word-break: break-word; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  th, td {
+    padding: 0.7rem 0.85rem;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    font-size: 0.9rem;
+    vertical-align: top;
+  }
+  th { background: rgba(15, 23, 42, 0.6); color: var(--muted); font-weight: 600; }
+  code {
+    background: rgba(15, 23, 42, 0.7);
+    padding: 0.12rem 0.35rem;
+    border-radius: 4px;
+    font-size: 0.85em;
+  }
+  .muted { color: var(--muted); font-size: 0.82rem; }
+  .badge {
+    display: inline-block;
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.15);
+    color: var(--accent);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+  }
+  .ok-banner {
+    background: rgba(22, 163, 74, 0.18);
+    border: 1px solid var(--green);
+    border-radius: 8px;
+    padding: 0.9rem 1rem;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Purple-Replay Detection Coverage Report</h1>
+  <div class="meta">
+    Generated: <code>2026-12-01T19:37:04Z</code> |
+    Scenarios: 4 |
+    Rules: 4/4 enabled |
+    Events: 26
+  </div>
+
+  <div class="cards">
+    <div class="card"><div class="card-label">Precision</div><div class="card-value">90.0%</div></div>
+    <div class="card"><div class="card-label">Recall</div><div class="card-value">90.0%</div></div>
+    <div class="card"><div class="card-label">F1 Score</div><div class="card-value">90.0%</div></div>
+    <div class="card"><div class="card-label">False-Positive Rate</div><div class="card-value">6.2%</div></div>
+    <div class="card"><div class="card-label">MTTD</div><div class="card-value">9.3s</div></div>
+    <div class="card"><div class="card-label">ATT&amp;CK Coverage</div><div class="card-value">100.0%</div></div>
+  </div>
+
+  <h2>MITRE ATT&amp;CK Heatmap</h2>
+  <div class="heatmap">
+    <div class="heatmap-cell status-covered"><div class="hm-tech">T1114.003</div><div class="hm-tactic">Collection</div><div class="hm-score">100.0% (2/2)</div><div class="hm-rules">RULE-INBOX-001</div></div><div class="heatmap-cell status-partial"><div class="hm-tech">T1528</div><div class="hm-tactic">Credential Access</div><div class="hm-score">66.7% (2/3)</div><div class="hm-rules">RULE-OAUTH-001</div></div><div class="heatmap-cell status-covered"><div class="hm-tech">T1539</div><div class="hm-tactic">Credential Access</div><div class="hm-score">100.0% (3/3)</div><div class="hm-rules">RULE-AITM-001</div></div><div class="heatmap-cell status-covered"><div class="hm-tech">T1552.001</div><div class="hm-tactic">Credential Access</div><div class="hm-score">100.0% (2/2)</div><div class="hm-rules">RULE-CI-001</div></div>
+  </div>
+
+  <h2>Scenario Breakdown</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Scenario</th><th>Technique</th><th>Atk / Ben</th>
+        <th>TP</th><th>FP</th><th>FN</th>
+        <th>Precision</th><th>Recall</th><th>F1</th><th>MTTD</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>OAuth Consent Phishing</strong><br><span class="muted">SCN-OAUTH-001</span></td><td><code>T1528</code><br><span class="muted">Credential Access</span></td><td>3 / 4</td><td>2</td><td>0</td><td>1</td><td>100.0%</td><td>66.7%</td><td>80.0%</td><td>10.0s</td></tr><tr><td><strong>Inbox Exfiltration Rule</strong><br><span class="muted">SCN-INBOX-002</span></td><td><code>T1114.003</code><br><span class="muted">Collection</span></td><td>2 / 4</td><td>2</td><td>0</td><td>0</td><td>100.0%</td><td>100.0%</td><td>100.0%</td><td>16.5s</td></tr><tr><td><strong>AiTM Token Replay</strong><br><span class="muted">SCN-AITM-003</span></td><td><code>T1539</code><br><span class="muted">Credential Access</span></td><td>3 / 4</td><td>3</td><td>1</td><td>0</td><td>75.0%</td><td>100.0%</td><td>85.7%</td><td>7.3s</td></tr><tr><td><strong>CI Runner Secret Access</strong><br><span class="muted">SCN-CI-004</span></td><td><code>T1552.001</code><br><span class="muted">Credential Access</span></td><td>2 / 4</td><td>2</td><td>0</td><td>0</td><td>100.0%</td><td>100.0%</td><td>100.0%</td><td>4.5s</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Detection Rule Performance</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Rule ID</th><th>Name</th><th>Severity</th><th>Technique</th>
+        <th>Status</th><th>TP</th><th>FP</th><th>Precision</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><code>RULE-OAUTH-001</code></td><td>Unverified High-Privilege OAuth App Consent</td><td><span class="badge">high</span></td><td><code>T1528</code></td><td>Enabled</td><td>2</td><td>0</td><td>100.0%</td></tr><tr><td><code>RULE-INBOX-001</code></td><td>Suspicious External Inbox Forwarding Rule</td><td><span class="badge">high</span></td><td><code>T1114.003</code></td><td>Enabled</td><td>2</td><td>0</td><td>100.0%</td></tr><tr><td><code>RULE-AITM-001</code></td><td>AiTM Session Token Replay Anomaly</td><td><span class="badge">critical</span></td><td><code>T1539</code></td><td>Enabled</td><td>3</td><td>1</td><td>75.0%</td></tr><tr><td><code>RULE-CI-001</code></td><td>CI Runner Sensitive Credential Access</td><td><span class="badge">critical</span></td><td><code>T1552.001</code></td><td>Enabled</td><td>2</td><td>0</td><td>100.0%</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Blind Spots &amp; Missed Telemetry</h2>
+  <table><thead><tr><th>Scenario</th><th>Event ID</th><th>Technique</th><th>Event Type</th><th>Description</th><th>Reason</th></tr></thead><tbody><tr><td><code>SCN-OAUTH-001</code></td><td><code>evt-oauth-atk-03</code></td><td><code>T1528</code></td><td><code>oauth_consent</code></td><td>Unverified app granted Calendars.Read and User.Read.All (low-noise recon)</td><td>Existing rule(s) for T1528 did not match event telemetry</td></tr></tbody></table>
+</div>
+</body>
+</html>

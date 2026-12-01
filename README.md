@@ -104,6 +104,20 @@ Blind Spots (1):
 Gate (--min-recall 80.0%): PASS (observed 90.0%)
 ```
 
+## Animated Terminal Demo
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/demo-dark.svg">
+  <img alt="purple-replay animated terminal demo" src="assets/demo-light.svg" width="100%">
+</picture>
+
+## Runnable Examples
+
+- **Bash (Linux / macOS)**: [`examples/demo.sh`](examples/demo.sh) — generates the sample suite in `/tmp/purple-replay-demo` and runs `validate` with `--min-recall 0.8`
+- **PowerShell (Windows)**: [`examples/demo.ps1`](examples/demo.ps1) — generates the sample suite in `$env:TEMP\purple-replay-demo` and runs `validate` with `--min-recall 0.8`
+- **Sample Markdown Report**: [`examples/sample-coverage.md`](examples/sample-coverage.md) — real validation & blind-spot report generated from the sample suite
+- **Sample HTML Heatmap**: [`examples/sample-coverage.html`](examples/sample-coverage.html) — standalone MITRE ATT&CK coverage heatmap generated from the sample suite
+
 ## Declarative Rule Operators
 
 Conditions in `rules.json` support dotted field paths (such as `metadata.scopes` or `metadata.command`) and the following operators:
